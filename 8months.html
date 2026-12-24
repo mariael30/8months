@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title></title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 1. BASIC SETTINGS */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #111111;
+      color: #E9E0D7;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --bg: #111111;
+      --rose: #8C200B;
+      --ivory: #E9E0D7;
+      --muted: #99908C;
+    }
+
+    /* 2. OPENING */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .eyebrow {
+      color: var(--rose);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 12vw, 95px);
+      line-height: 0.95;
+    }
+
+    .hero h1 em {
+      color: var(--rose);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 25px;
+      line-height: 1.8;
+    }
+
+    .start-btn {
+      margin-top: 45px;
+      border: 1px solid var(--rose);
+      background: transparent;
+      color: var(--ivory);
+      padding: 14px 30px;
+      border-radius: 30px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .start-btn:hover {
+      background: var(--rose);
+      color: white;
+    }
+
+    /* 3. STORY SECTIONS */
+    .story {
+      max-width: 650px;
+      margin: auto;
+      padding: 120px 28px;
+    }
+
+    .chapter {
+      color: var(--rose);
+      font-size: 20px;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    .story h2 {
+      font-size: clamp(38px, 8vw, 58px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .story p {
+      color: #BDB5AF;
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 18px;
+    }
+
+    .highlight {
+      color: var(--ivory);
+      font-style: italic;
+    }
+
+    .divider {
+      width: 45px;
+      height: 1px;
+      background: var(--rose);
+      margin: 35px 0;
+    }
+
+    
+    .polaroid-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.polaroid {
+  width: 160px;
+  padding: 9px 9px 15px;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid p {
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  color: #555;
+  margin: 12px 0 0;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+    /* 4. QUOTE */
+    .quote {
+      border-left: 1px solid var(--rose);
+      padding-left: 22px;
+      margin: 45px 0;
+    }
+
+    .quote p {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ivory);
+      font-size: 27px;
+      line-height: 1.4;
+    }
+
+    /* 5. FINAL LETTER */
+    .final {
+      text-align: center;
+      padding-bottom: 140px;
+    }
+
+    .final h2 {
+      color: var(--rose);
+      font-size: 52px;
+    }
+
+    .signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 25px;
+      margin-top: 45px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #625B57;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* 6. SCROLL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- OPENING -->
+  <section class="hero" id="home">
+    <span class="eyebrow"></span>
+
+    <h1>
+      Hi, There.
+    </h1>
+
+    <p>
+      Take a look, i have something to tell you.<br>
+    </p>
+
+    <button class="start-btn"
+      onclick="document.getElementById('beginning').scrollIntoView()">
+      Take a look ↓
+    </button>
+  </section>
+
+  <!-- CHAPTER 01 -->
+  <section class="story reveal" id="beginning">
+    <div class="chapter">01 — March 23th 2026</div>
+
+    <h2>It started quite unexpectedly.</h2>
+
+    <p>
+      I didn't know you at all at first, I thought it had only been 6 months, 
+      but turns out it's actually been 8 months. 
+      And honestly, I've adored you since the very first time we met.
+      March 23rd, 2026. The first time I saw you at my workplace. 
+      I swear, my jaw literally dropped. 
+      You were pretty, smelled so nice, had such a good outfit, and you were genuinely funny. Like, how am I supposed to act normal around someone like that?
+      And then you started teasing me. I remember blushing so hard, beneran jadi TOMAT. You had no idea how much you were getting to me that day.
+    Then we went to Jack Runner. Believe me, i couldn't stop looking at you. Watching you sing along, drink, take pictures, and laugh, goddamn u looked so beautiful.
+    Then you kissed me on cheek. I know you are just messing around but that moment stayed with me.
+    After that, we never met again, i never reach you out. Because you had someone else, and i had to fix my own things too.
+    </p>
+
+    <p>
+      8 months, and i've kept thinking about you wishing i could get to know you better. 
+    </p>
+
+    <div class="divider"></div>
+  </section>
+
+  <!-- CHAPTER 02 -->
+  <section class="story reveal">
+    <div class="chapter">02 — The Day i finally brave enough?</div>
+
+    <h2>4 December 2026, Jakarta.</h2>
+
+    <p>
+      Sadly, i didn't take much pic that day. 
+      But i was really nervous before you came. (tomat part 2)
+    </p>
+
+    <div class="quote">
+      <p>
+        There's something about you
+        that makes me want to know
+        more, and more.
+      </p>
+    </div>
+
+    <p>
+      I admire the person you are,
+      even in the little things you might
+      not notice about yourself.
+    </p>
+
+    <div class="polaroid">
+        <div class="polaroid">
+          <img src="flower lilu.jpeg" alt="Memory 1">
+          <p>4 December 2026 — Jakarta</p>
+        </div>
+      
+        <div class="polaroid second">
+          <img src="lilu.jpeg" alt="Memory 2">
+          <p>A little moment with you</p>
+        </div>
+      </div>
+  
+    <p class="polaroid-note">
+      I wish I could relive some of these moments.
+    </p>
+  </section>
+    <div class="divider"></div>
+  </section>
+
+  <!-- CHAPTER 03 -->
+  <section class="story reveal">
+    <div class="chapter">03 — It is.</div>
+
+    <h2>I love the person you are.</h2>
+
+    <p>
+      These past 2 weeks of getting to know you have only made me fall harder for you.
+      I love how open you have been with me, how you let me into your world, how you communicate everything with me. 
+      I appreciate every little thing you have shared with me, every convo, every update, every laugh, every glance, every little moment when our eyes met
+      and even the silences that somehow never feel awkward.
+      <br>
+      I never want you to feel like you have to be someone else around me, i want to know all of you, even the parts you don't always show to everyone.
+    </br>
+     
+    </p>
+
+    <p class="highlight">
+      And honestly, i see the future in you, in us.
+      Whatever the future looks like, i want you to know that im willing to figure it out together with you.
+    </p>
+
+    <div class="divider"></div>
+  </section>
+
+  <!-- FINAL LETTER -->
+  
+  <section class="story final reveal">
+    <div class="chapter">04 — HERE IT IS</div>
+
+    <section class="proposal" id="proposal">
+        <div class="proposal-content" id="intro">
+          <p class="eyebrow">ONE LAST THING...</p>
+          <p>
+            I think I might already have an idea of what your answer would be 
+            after these past two weeks of talking, but still, there's really no rush.
+          </p>
+      
+          <p>
+            I don't want you to feel pressured or feel like you have to give me an answer right away. 
+            If you need more time to figure things out, that's completely okay with me.
+          </p>
+      
+          <p>
+            I'll wait, even if that means waiting another eight months. 
+            Because honestly, I don't mind taking things slow if it means getting to do this with you.
+          </p>
+      
+      
+          <div class="divider" style="margin: 40px auto;"></div>
+          <p>There's one little thing left.</p>
+          <button class="open-btn" onclick="openLetter()">
+            Click click click!!!
+          </button>
+        </div>
+      
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          <div class="envelope" id="envelope">
+            <div class="letter" id="letter">
+              <h2>Will you take my only chance, Julvinie Charmellya?</h2>
+              <div class="answer-buttons">
+                <button onclick="answerYes()">Yes, I'd love to</button>
+                <button onclick="answerYes()">Of course!</button>
+              </div>
+            </div>
+      
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+          </div>
+        </div>
+      
+        <div class="final-message" id="finalMessage">
+          <p class="eyebrow">I KNOW IT :P</p>
+          <p>
+            You deserve to be treated gently, and i genuinely want to give you that.
+          </p>
+          <p>
+           Thank you for being open to giving us a chance.
+          </p>
+        </div>
+      </section>
+      
+      <style>
+      .proposal {
+        min-height: 650px;
+        background: #111;
+        color: #f5eee5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 20px;
+        overflow: hidden;
+        font-family: Georgia, serif;
+      }
+      
+      .proposal-content { max-width: 340px; }
+      
+      .eyebrow {
+        font: 10px Arial, sans-serif;
+        letter-spacing: 2px;
+        color: #b99c86;
+      }
+      
+      .proposal h2 {
+        font-size: clamp(28px, 5vw, 42px);
+        font-weight: normal;
+        line-height: 1;
+      }
+      
+      .proposal p {
+        color: #c9bdb0;
+        line-height: 1.8;
+      }
+      
+      .open-btn {
+        margin-top: 22px;
+        background: transparent;
+        color: #f5eee5;
+        border: 1px solid #9d816e;
+        padding: 14px 28px;
+        border-radius: 30px;
+        cursor: pointer;
+        letter-spacing: 1px;
+      }
+      
+      .open-btn:hover {
+        background: #f5eee5;
+        color: #111;
+      }
+      
+      .envelope-wrapper {
+        display: none;
+        margin-top: 300px;
+        perspective: 1000px;
+      }
+      
+      .envelope {
+        position: relative;
+        width: 300px;
+        height: 200px;
+        background: #cbb49c;
+        cursor: pointer;
+        transition: 0.5s;
+      }
+      
+      .envelope-back {
+        position: absolute;
+        inset: 0;
+        background: #b89b80;
+      }
+      
+      .envelope-front {
+        position: absolute;
+        inset: 0;
+        background: #d6c1aa;
+        clip-path: polygon(0 0, 50% 55%, 100% 0,
+                           100% 100%, 0 100%);
+        z-index: 4;
+      }
+      
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        width: 0;
+        height: 0;
+        border-left: 150px solid transparent;
+        border-right: 150px solid transparent;
+        border-top: 115px solid #e0ccb6;
+        transform-origin: top;
+        transition: transform 0.7s;
+        z-index: 5;
+      }
+      
+      .heart-seal {
+        position: absolute;
+        z-index: 6;
+        top: 83px;
+        left: 135px;
+        color: #8b4545;
+        font-size: 30px;
+        transition: opacity .3s;
+      }
+      
+      .letter {
+        position: absolute;
+        bottom: 5px;
+        left: 10px;
+        width: 280px;
+        min-height: 340px;
+        box-sizing: border-box;
+        padding: 25px 20px;
+        background: #faf5ed;
+        color: #392e29;
+        opacity: 0;
+        z-index: 3;
+        transition: transform 1s, opacity .6s;
+        pointer-events: none;
+        text-align: left;
+        box-shadow: 0 5px 20px #0003;
+      }
+      
+      .letter h2 {
+        font-size: 23px;
+        color: #392e29;
+      }
+      
+      .letter p {
+        color: #66564c;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      
+      .letter-small {
+        font: 9px Arial, sans-serif !important;
+        letter-spacing: 3px;
+      }
+      
+      .envelope.open .envelope-flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+      
+      .envelope.open .letter {
+        opacity: 1;
+        transform: translateY(-210px);
+        pointer-events: auto;
+        z-index: 7;
+        transition-delay: .5s;
+      }
+      
+      .envelope.open .heart-seal {
+        opacity: 0;
+      }
+      
+      .answer-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      
+      .answer-buttons button {
+        padding: 11px;
+        background: #4b3931;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        font-family: Georgia, serif;
+      }
+      
+      .final-message {
+        display: none;
+        max-width: 420px;
+        margin-top: 100px;
+        animation: fadeIn 1.5s ease;
+      }
+      
+      .final-message h2 {
+        font-size: 36px;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @media(max-width: 360px) {
+        .envelope { transform: scale(.9); }
+      }
+      </style>
+      
+      <script>
+      function openLetter() {
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("envelopeWrapper").style.display = "block";
+      
+        setTimeout(() => {
+          document.getElementById("envelope").classList.add("open");
+        }, 500);
+      }
+      
+      function answerYes() {
+        document.getElementById("envelopeWrapper").style.display = "none";
+        document.getElementById("finalMessage").style.display = "block";
+      }
+      </script>
+      
+    
+
+
+  </section>
+
+
+  <script>
+    // Reveal sections when they enter the screen
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll('.reveal').forEach((section) => {
+      observer.observe(section);
+    });
+  </script>
+
+</body>
+</html>
