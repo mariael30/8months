@@ -58,7 +58,7 @@
     }
 
     h1, h2 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Courier New', monospace;
       font-weight: 400;
     }
 
@@ -383,7 +383,7 @@
         <div class="envelope-wrapper" id="envelopeWrapper">
           <div class="envelope" id="envelope">
             <div class="letter" id="letter">
-              <h2>Will you take my only chance to call you mine, Julvinie Charmellya?</h2>
+              <h2>May i have the chance to call you mine and make every day worth choosing each other, Julvinie Charmellya?</h2>
               <div class="answer-buttons">
                 <button onclick="answerYes()">Yes, I'd love to</button>
                 <button onclick="answerYes()">Of course!</button>
@@ -420,13 +420,13 @@
         text-align: center;
         padding: 50px 20px;
         overflow: hidden;
-        font-family: Georgia, serif;
+        font-family: 'Courier New', monospace;
       }
       
       .proposal-content { max-width: 340px; }
       
       .eyebrow {
-        font: 10px Arial, sans-serif;
+        font: 10px 'Cormorant Garamond', serif;
         letter-spacing: 2px;
         color: #b99c86;
       }
@@ -435,11 +435,13 @@
         font-size: clamp(28px, 5vw, 42px);
         font-weight: normal;
         line-height: 1;
+        font: 'Cormorant Garamond', serif;
       }
       
       .proposal p {
         color: #c9bdb0;
         line-height: 1.8;
+        font: 'Cormorant Garamond', serif;
       }
       
       .open-btn {
@@ -468,7 +470,7 @@
         position: relative;
         width: 300px;
         height: 200px;
-        background: #cbb49c;
+        background: #ED1818;
         cursor: pointer;
         transition: 0.5s;
       }
@@ -476,13 +478,13 @@
       .envelope-back {
         position: absolute;
         inset: 0;
-        background: #b89b80;
+        background: #B51818;
       }
       
       .envelope-front {
         position: absolute;
         inset: 0;
-        background: #d6c1aa;
+        background: #780808;
         clip-path: polygon(0 0, 50% 55%, 100% 0,
                            100% 100%, 0 100%);
         z-index: 4;
@@ -495,7 +497,7 @@
         height: 0;
         border-left: 150px solid transparent;
         border-right: 150px solid transparent;
-        border-top: 115px solid #e0ccb6;
+        border-top: 115px solid #E3654D;
         transform-origin: top;
         transition: transform 0.7s;
         z-index: 5;
@@ -520,7 +522,7 @@
         box-sizing: border-box;
         padding: 25px 20px;
         background: #faf5ed;
-        color: #392e29;
+        color: #0D0C0C;
         opacity: 0;
         z-index: 3;
         transition: transform 1s, opacity .6s;
@@ -530,18 +532,19 @@
       }
       
       .letter h2 {
-        font-size: 23px;
-        color: #392e29;
+        font-size: 20px;
+        font-family: 'Courier New', monospace;
+        color: #0D0C0C;
       }
       
       .letter p {
-        color: #66564c;
+        color: #0D0C0C;
         font-size: 13px;
         line-height: 1.6;
       }
       
       .letter-small {
-        font: 9px Arial, sans-serif !important;
+        font: 'Courier New', monospace;
         letter-spacing: 3px;
       }
       
@@ -571,12 +574,12 @@
       
       .answer-buttons button {
         padding: 11px;
-        background: #4b3931;
+        background: #0D0C0C;
         color: white;
         border: none;
         cursor: pointer;
         border-radius: 4px;
-        font-family: Georgia, serif;
+        font-family: 'Courier New', monospace;
       }
       
       .final-message {
@@ -588,6 +591,7 @@
       
       .final-message h2 {
         font-size: 36px;
+        font:'Courier New', monospace;
       }
       
       @keyframes fadeIn {
