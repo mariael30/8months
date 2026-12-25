@@ -137,17 +137,17 @@
     
     .polaroid-container {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: flex-start;
+  justify-content: space-between;
+  align-items: center;
   gap: 20px;
-  flex-wrap: wrap;
+  width: 100%;
+  flex-wrap: nowrap;
 }
 
 .polaroid {
   width: 160px;
+  flex-shrink: 0;
   padding: 9px 9px 15px;
-  background: #fff;
   box-shadow: 0 5px 15px rgba(0,0,0,0.15);
   text-align: center;
   transition: transform 0.3s ease;
@@ -165,6 +165,22 @@
   font-size: 9px;
   color: #555;
   margin: 12px 0 0;
+}
+.polaroid:nth-child(odd) {
+  transform: rotate(-6deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(5deg);
+}
+
+.polaroid:nth-child(3n) {
+  transform: rotate(-3deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.08);
+  z-index: 10;
 }
 
 .polaroid:hover {
@@ -243,7 +259,7 @@
     </h1>
 
     <p>
-      Take a look, i have something to tell you.<br>
+      I have something to tell you.<br>
     </p>
 
     <button class="start-btn"
@@ -280,9 +296,9 @@
 
   <!-- CHAPTER 02 -->
   <section class="story reveal">
-    <div class="chapter">02 — The Day i finally brave enough?</div>
+    <div class="chapter">02 — The day i finally brave enough?</div>
 
-    <h2>4 December 2026, Jakarta.</h2>
+    <h2>4th December 2026, Jakarta.</h2>
 
     <p>
       Sadly, i didn't take much pic that day. 
@@ -291,32 +307,24 @@
 
     <div class="quote">
       <p>
-        There's something about you
-        that makes me want to know
-        more, and more.
+        You brought back a spark i thought i'd lost. And i want to see what we could ignite together.
       </p>
     </div>
-
-    <p>
-      I admire the person you are,
-      even in the little things you might
-      not notice about yourself.
-    </p>
 
     <div class="polaroid">
         <div class="polaroid">
           <img src="flower lilu.jpeg" alt="Memory 1">
-          <p>4 December 2026 — Jakarta</p>
+          <p>A little piece from me, wrapped in flowers.</p>
         </div>
       
         <div class="polaroid second">
           <img src="lilu.jpeg" alt="Memory 2">
-          <p>A little moment with you</p>
+          <p>I hope you see yourself the way i see you.</p>
         </div>
       </div>
   
     <p class="polaroid-note">
-      I wish I could relive some of these moments.
+      Very nervous that day, kaku banget gabisa basa basi HAHAHA.
     </p>
   </section>
     <div class="divider"></div>
@@ -354,7 +362,6 @@
 
     <section class="proposal" id="proposal">
         <div class="proposal-content" id="intro">
-          <p class="eyebrow">ONE LAST THING...</p>
           <p>
             I think I might already have an idea of what your answer would be 
             after these past two weeks of talking, but still, there's really no rush.
@@ -381,7 +388,7 @@
         <div class="envelope-wrapper" id="envelopeWrapper">
           <div class="envelope" id="envelope">
             <div class="letter" id="letter">
-              <h2>Will you take my only chance, Julvinie Charmellya?</h2>
+              <h2>Will you take my only chance to call you mine, Julvinie Charmellya?</h2>
               <div class="answer-buttons">
                 <button onclick="answerYes()">Yes, I'd love to</button>
                 <button onclick="answerYes()">Of course!</button>
@@ -401,6 +408,7 @@
           </p>
           <p>
            Thank you for being open to giving us a chance.
+           Words will never be enough to tell you how much I Love You.
           </p>
         </div>
       </section>
